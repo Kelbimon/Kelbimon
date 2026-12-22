@@ -1,45 +1,11 @@
-<div align="center">
+![Jason Liu's pixel art paladin card](./assets/banner.svg)
 
-![Jason Liu — @kelbimon](./assets/banner.svg)
+I build web apps and automate marketing workflows with TypeScript, Python and Postgres. Lately I've been working on AI agents and making games in Unity.
 
-</div>
+### Side quest
 
-&nbsp;
+I just wanted to change my wallpaper. I ended up [fixing a DirectX 12 crash in Frame Rust](https://github.com/aliumutidiz/frame-rust/pull/81) because the shader compiler couldn't handle `心` in a filename.
 
-```
-$ oath
-jason liu · @kelbimon
-Head of Tech & Marketing - VIC Group · fullstack · holy blue team
-```
+![My GitHub contributions as a city skyline](./profile-3d-contrib/profile-season-animate.svg)
 
-&nbsp;
-
-## `$ campaign`
-
-<div align="center">
-
-![3D contribution graph](./profile-3d-contrib/profile-season-animate.svg)
-
-![contribution snake](https://raw.githubusercontent.com/Kelbimon/Kelbimon/output/snake.svg)
-
-</div>
-
-&nbsp;
-
-## `$ armory`
-
-```
-frontend   · typescript · next · tanstack query · tailwind
-backend    · python · fastapi · node · php/yii2 (legacy)
-data       · postgres · supabase · mysql
-infra      · vercel · cloudflare · aws · digitalocean
-devops     · docker · github actions · ci/cd
-ai         · llm agents · meta capi · whatsapp cloud api
-security   · pentesting · incident response · hardening
-```
-
-&nbsp;
-
-<div align="center">
-<sub><code>oath sealed</code></sub>
-</div>
+![Snake eating my GitHub contributions](https://raw.githubusercontent.com/Kelbimon/Kelbimon/output/snake.svg)
