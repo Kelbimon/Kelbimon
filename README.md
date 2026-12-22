@@ -5,7 +5,9 @@
   Currently making games in Unity.
 </p>
 
-![My GitHub contributions as a city skyline at night](./profile-3d-contrib/profile-night-view.svg)
+<a href="https://github.com/Kelbimon/Kelbimon/tree/main/moonwatch">
+  <img src="https://raw.githubusercontent.com/Kelbimon/Kelbimon/moonwatch/kingdom.webp" width="100%" alt="Moonwatch, a castle town where my commits build new islands">
+</a>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kelbimon/Kelbimon/output/snake-light.svg">
