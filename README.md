@@ -6,7 +6,11 @@
 </p>
 
 <a href="https://github.com/Kelbimon/Kelbimon/tree/main/moonwatch">
-  <img src="https://raw.githubusercontent.com/Kelbimon/Kelbimon/moonwatch/kingdom.webp" width="100%" alt="Moonwatch, a castle town where my commits build new islands">
+  <picture>
+    <source type="image/avif" srcset="https://raw.githubusercontent.com/Kelbimon/Kelbimon/moonwatch/kingdom.avif">
+    <img src="https://raw.githubusercontent.com/Kelbimon/Kelbimon/moonwatch/kingdom.webp" width="100%" alt="Moonwatch, a castle town where my commits build new islands">
+  </picture>
+  <img src="https://raw.githubusercontent.com/Kelbimon/Kelbimon/moonwatch/stats.svg" width="100%" alt="My commits today, in the last seven days, since launch, and the next Moonwatch unlock">
 </a>
 
 <picture>
