@@ -30,6 +30,9 @@ jobs:
           if test -s build/remote; then
             git fetch --no-tags origin refs/heads/moonwatch
             git show FETCH_HEAD:counts.json > build/counts.json
+            if git cat-file -e FETCH_HEAD:stats.svg 2>/dev/null; then
+              git show FETCH_HEAD:stats.svg > build/stats.svg
+            fi
             git rev-parse FETCH_HEAD > build/previous
           fi
       - name: Check growth rules
@@ -39,8 +42,8 @@ jobs:
       - name: Count commits and render changed districts
         env:
           GH_TOKEN: ${{ github.token }}
-          REFRESH: ${{ github.event_name == 'workflow_dispatch' }}
+          REFRESH: ${{ github.event_name != 'schedule' }}
         run: python moonwatch/grow.py
       - name: Publish animation
-        if: hashFiles('build/kingdom.webp') != ''
+        if: hashFiles('build/publish') != ''
         run: bash moonwatch/publish.sh

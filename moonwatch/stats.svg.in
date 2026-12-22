@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 94" width="768" height="94">
+  <title>{day} commits today, {week} in the last 7 days, {total} since launch. {left} more {unit} to unlock the {reward}.</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#162949"/><stop offset="1" stop-color="#0b142c"/>
+    </linearGradient>
+  </defs>
+  <rect width="768" height="94" rx="9" fill="url(#night)"/>
+  <path d="M165 20v54M338 20v54M527 20v54" stroke="#37506e"/>
+  <g font-family="Verdana, sans-serif" font-weight="bold">
+    <g font-size="13" letter-spacing="1.25" fill="#bccfe9">
+      <text x="22" y="29">TODAY</text>
+      <text x="187" y="29">LAST 7 DAYS</text>
+      <text x="360" y="29">SINCE LAUNCH</text>
+      <text x="548" y="29" fill="#ffd38a">NEXT UNLOCK</text>
+    </g>
+    <g font-size="28" fill="#fff3d8" font-family="monospace">
+      <text x="58" y="68">{day:,}</text><text x="224" y="68">{week:,}</text><text x="400" y="68">{total:,}</text>
+    </g>
+    <text x="548" y="55" fill="#fff3d8" font-size="18">{reward}</text>
+    <text x="548" y="76" fill="#c5d5ee" font-size="13" font-weight="normal">{left} more {unit}</text>
+  </g>
+  <g shape-rendering="crispEdges">
+    <path fill="#ffbd5a" d="M32 43h6v5h6v4h-2v14h2v4H24v-4h2V52h-2v-4h8z"/>
+    <path fill="#fff1ad" d="M30 53h8v11h-8z"/>
+    <path fill="#72c8fa" d="M188 47h24v22h-24z"/>
+    <path fill="#143053" d="M191 54h18v12h-18z"/>
+    <path fill="#d9f7ff" d="M193 43h3v7h-3zm11 0h3v7h-3zm-11 14h4v3h-4zm6 0h4v3h-4zm6 0h2v3h-2zm-12 5h4v2h-4zm6 0h4v2h-4z"/>
+    <path fill="#b699fc" d="M362 69V49h4v5h4V43h4v5h4v-5h4v11h4v-5h4v20z"/>
+    <path fill="#ffcf7e" d="M373 69v-8h2v-3h2v3h2v8zm349-14h5v-5h4V38h6v12h4v5h5v6h-5v5h-4v12h-6V66h-4v-5h-5z"/>
+    <path fill="#fff7cf" d="M731 54h6v8h-6z"/>
+  </g>
+</svg>

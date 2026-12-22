@@ -1,6 +1,7 @@
 from datetime import date
 import unittest
-from grow import START, districts, island, progress, ASSETS
+from grow import START, districts, island, progress, ASSETS, next_unlock, stats
+from xml.etree import ElementTree
 from PIL import Image
 
 
@@ -29,3 +30,14 @@ class Growth(unittest.TestCase):
         self.assertEqual(progress(before, START, lambda *_: 4), before)
         with self.assertRaises(ValueError):
             progress(before, START, lambda *_: None)
+
+    def test_stats(self):
+        self.assertEqual(next_unlock(9), ("Townhouse", 1))
+        self.assertEqual(next_unlock(10), ("Mage tower", 10))
+        self.assertEqual(next_unlock(39), ("Cottage", 1))
+        self.assertEqual(next_unlock(499), ("Royal keep", 1))
+        self.assertEqual(next_unlock(500), ("New island", 1))
+        card = stats(3, 11, 1239)
+        ElementTree.fromstring(card)
+        self.assertIn("1 more commit</text>", card)
+        self.assertIn("1,239", card)

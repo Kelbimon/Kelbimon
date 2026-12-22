@@ -3,7 +3,7 @@ import json
 import math
 import os
 import subprocess
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -98,26 +98,47 @@ def frame_at(frame, items, index):
 
 def render(total, target):
     items = layout(total)
-    source = Image.open(ASSETS / "base.webp")
+    avif = target.suffix == ".avif"
+    source = Image.open(ASSETS / ("base" + target.suffix))
+    n = 1200 if avif else 240
+    assert source.n_frames == n
     frames = []
     times = []
-    for i in range(source.n_frames):
+    for i in range(n):
         source.seek(i)
-        source.load()
-        frames.append(frame_at(source, items, i))
-        times.append(source.info["duration"])
-    for quality in (69, 60, 52):
+        frames.append(frame_at(source, items, i * 240 / n))
+        times.append(round((i+1)*20000/n) - round(i*20000/n))
+    options = dict(speed=8, max_threads=4) if avif else dict(method=3, loop=0)
+    for quality in ((61, 54) if avif else (69, 60, 52)):
         frames[0].save(target, save_all=True, append_images=frames[1:],
-                       duration=times, quality=quality, method=3, loop=0)
+                       duration=times, quality=quality, **options)
         if target.stat().st_size < 10_000_000:
             break
     else:
         raise ValueError("Animation exceeds size budget")
     with Image.open(target) as result:
-        assert result.n_frames == 240 and result.info["loop"] == 0
+        assert result.n_frames == n and result.info.get("loop", 0) == 0
         assert result.size == (768, 432)
-        result.seek(239)
+        result.seek(n - 1)
         result.load()
+        if avif:
+            assert result.info["timestamp"] + result.info["duration"] == 20000
+
+
+def next_unlock(total):
+    if total % 500 == 0:
+        return "New island", 1
+    milestone = (total % 500) // 10 + 1
+    reward = {48: "Keep", 49: "Spire", 50: "Royal keep"}.get(
+        milestone, ("Cottage", "Townhouse", "Mage tower", "Royal tower")[milestone % 4])
+    return reward, 10 - total % 10
+
+
+def stats(day, week, total):
+    reward, left = next_unlock(total)
+    unit = "commit" if left == 1 else "commits"
+    return (ASSETS / "stats.svg.in").read_text().format(
+        day=day, week=week, total=total, reward=reward, left=left, unit=unit)
 
 
 if __name__ == "__main__":
@@ -125,9 +146,17 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     path = out / "counts.json"
     previous = json.loads(path.read_text()) if path.exists() else {}
-    counts = progress(previous, datetime.now(timezone.utc).date(), commits)
+    today = datetime.now(timezone.utc).date()
+    counts = progress(previous, today, commits)
     total = sum(counts.values())
     print(f"Moonwatch: {total} commit contributions since {START}")
-    if counts != previous or os.getenv("REFRESH") == "true":
+    card = stats(commits(today, today), commits(today - timedelta(days=6), today), total)
+    old_card = out / "stats.svg"
+    redraw = counts != previous or os.getenv("REFRESH") == "true" or not old_card.exists()
+    if redraw:
+        render(total, out / "kingdom.avif")
         render(total, out / "kingdom.webp")
+    if redraw or card != old_card.read_text():
+        old_card.write_text(card)
         path.write_text(json.dumps(counts, sort_keys=True) + "\n")
+        (out / "publish").touch()
