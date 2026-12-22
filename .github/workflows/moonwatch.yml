@@ -1,0 +1,46 @@
+name: Grow Moonwatch
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moonwatch
+  cancel-in-progress: false
+
+jobs:
+  grow:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load saved totals
+        run: |
+          mkdir build
+          git ls-remote --heads origin refs/heads/moonwatch > build/remote
+          if test -s build/remote; then
+            git fetch --no-tags origin refs/heads/moonwatch
+            git show FETCH_HEAD:counts.json > build/counts.json
+            git rev-parse FETCH_HEAD > build/previous
+          fi
+      - name: Check growth rules
+        run: |
+          python -m pip install --only-binary=:all: Pillow==12.2.0
+          python -m unittest discover -s moonwatch
+      - name: Count commits and render changed districts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python moonwatch/grow.py
+      - name: Publish animation
+        if: hashFiles('build/kingdom.webp') != ''
+        run: bash moonwatch/publish.sh
